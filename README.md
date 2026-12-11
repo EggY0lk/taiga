@@ -1,15 +1,18 @@
-# Taiga
+# taiga
 
-[![](https://img.shields.io/github/license/erengy/taiga)](https://github.com/erengy/taiga/blob/master/LICENSE)
-[![](https://img.shields.io/github/v/release/erengy/taiga)](https://taiga.moe/download.php)
-[![](https://img.shields.io/discord/423475967051169813?logo=discord)](https://discord.gg/yeGNktZ)
-[![](https://img.shields.io/github/sponsors/erengy?logo=github)](https://github.com/sponsors/erengy)
+![C++](https://img.shields.io/badge/c%2B%2B-00599C?style=flat-square&labelColor=1a1b26&logo=cplusplus&logoColor=white)
+![Qt](https://img.shields.io/badge/qt-41CD52?style=flat-square&labelColor=1a1b26&logo=qt&logoColor=white)
+![Windows](https://img.shields.io/badge/windows-0078D6?style=flat-square&labelColor=1a1b26&logo=windows&logoColor=white)
+![License](https://img.shields.io/badge/license-GPL--3.0-f7768e?style=flat-square&labelColor=1a1b26)
+![Build](https://img.shields.io/github/actions/workflow/status/EggY0lk/taiga/ci.yml?style=flat-square&labelColor=1a1b26&color=7aa2f7)
+![Release](https://img.shields.io/github/v/release/EggY0lk/taiga?style=flat-square&labelColor=1a1b26&color=bb9af7)
+![Discord](https://img.shields.io/discord/423475967051169813?style=flat-square&labelColor=1a1b26&color=7aa2f7&logo=discord&logoColor=white)
 
 [Taiga](https://taiga.moe) is an open-source desktop application for Windows. It automatically detects the anime videos you watch on your computer and synchronizes your progress with [AniList](https://anilist.co), [Kitsu](https://kitsu.app) or [MyAnimeList](https://myanimelist.net). It helps you manage your anime library, discover new series, share watched episodes and download new ones.
 
 ## About this fork
 
-This fork fixes Kitsu library synchronization (work done with Hermes Agent):
+This fork fixes Kitsu library synchronization (work done with AI assistance):
 
 - Token POST/refresh now sends the User-Agent header — fixes Cloudflare returning 403 challenge so login succeeds and access/refresh tokens are stored.
 - Pagination offset keys are decoded — Kitsu's page[offset] links are read correctly, so sync continues past page 1 instead of stopping.
@@ -17,7 +20,6 @@ This fork fixes Kitsu library synchronization (work done with Hermes Agent):
 - Network layer recognizes Cloudflare challenges for clearer errors.
 
 Progress bar hover controls implemented with OpenCode.
-
 
 ## Links
 
@@ -35,6 +37,10 @@ Progress bar hover controls implemented with OpenCode.
 ## Progress bar controls
 
 Hover over a progress bar cell in the anime list or cards view to reveal `+` / `-` icons. Clicking `+` increments watched episodes by 1; clicking `-` decrements by 1 (clamped to 0–episode count). The change is saved and reflected in the UI immediately. No icons are shown when not hovered.
+
+## Screenshots
+
+<!-- TODO: Add screenshots of Kitsu login/sync UI, progress bar hover controls (+/- icons), anime list view -->
 
 ## Development methodology
 
@@ -56,6 +62,6 @@ Taiga is licensed under [GNU General Public License v3](https://www.gnu.org/lice
 
 **Original app:** Taiga is developed by Eren Gökçe (erengy) and contributors. Source: https://github.com/erengy/taiga
 
-**Fork fixes:** Kitsu library synchronization fixes and progress bar hover controls implemented directly with Hermes Agent (Nous Research), powered by **nvidia/nemotron-3.5-super-vl-120b-a12b** (provider: NVIDIA).
+**Fork fixes:** Kitsu library synchronization fixes and progress bar hover controls implemented with AI-assisted development (Hermes Agent, Nous Research).
 
 **Methodology:** The poteto-mode workflow and clang-tidy linting rules are based on Lauren Tan (poteto)'s "All Code Is Slop (Except Mine)" talk at SpaceXSI. Credit to Lauren Tan for poteto-mode, deterministic-guardrails-over-prose, and verification-first development approach. Official skill: https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md
